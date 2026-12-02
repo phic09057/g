@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>System</title>
+        <style>
+            @font-face {
+                font-family: "Font";
+            }
+            *{
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                background-color: #ffffff; 
+                background-repeat: no-repeat;
+                background-position: center;
+                background-size: cover;
+                background-attachment: fixed;
+            }
+            #main {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                height: 100vh;
+                box-sizing: border-box;
+                font-family: "Font", sans-serif;
+                background-color: #000000;
+                user-select: none;
+            }
+            #main .keylock {
+                position: absolute;
+                padding: 25px;
+                width: 400px;
+                border-radius: 2px;
+                background-color: #ffffff;
+                color: #000000;
+            }
+            #main .keylock input {
+                padding: 8px;
+                width: 68.7%;
+                outline: none;
+                border: 2px solid #1a73e8;
+                border-radius: 2px;
+                font-family: "Font", sans-serif;
+                background-color: #ffffff;
+                color: #111111;
+            }
+            #main .keylock input:hover {
+                border: 2px solid #1669c1;
+            }
+            #main .keylock input:active {
+                border: 2px solid #0f5bb5;
+            }
+            #main .keylock button {
+                padding: 8px;
+                width: 30%;
+                outline: none;
+                border: 2px solid #1a73e8;
+                border-radius: 2px;
+                margin: 10px 0;
+                font-family: "Font", sans-serif;
+                background-color: #1a73e8;
+                color: #ffffff;
+            }
+            #main .keylock button:hover {
+                border: 2px solid #1669c1;
+                background-color: #1669c1;
+            }
+            #main .keylock button:active {
+                border: 2px solid #0f5bb5;
+                background-color: #0f5bb5;
+                color: #ffffff;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="main">
+            <div class="keylock">
+                <p>Enter number to unlock:<span> </span><span id="rand">Loading...</span></p>
+                <br>
+                <input type="number" id="codeinput" maxlength="10">
+                <button id="checkbutton">Download</button>
+            </div>
+        </div>
+    </body>
+    <script>
+        function newcode() {
+            return String(Math.floor(Math.random() * 10000000000)).padStart(10, "0");
+        }
+        let secret = newcode();
+        document.getElementById("rand").textContent = secret;
+        function checkcode() {
+            const val = document.getElementById("codeinput").value.trim();
+            if (val === secret) {
+                document.getElementById("main").style.display = "none";
+                const tunnel = document.createElement("a"); 
+                tunnel.href = "image.jpg";
+                tunnel.download = "image.jpg";
+                document.baby.appendChild(tunnel);
+                tunnel.click();
+                document.baby.removeChild(tunnel);
+            } else {
+                alert("Invalid code"); 
+            }
+        }
+        document.getElementById("checkbutton").addEventListener("click", checkcode);
+    </script>
+</html>
